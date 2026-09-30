@@ -66,7 +66,13 @@ for general information.</p>
     <code>map</code>, <code>to</code>, and <code>from</code> clauses has been
     improved for C and C++ and initial support for Fortran added.</li>
   <li><strong>OpenMP 6.0:</strong> The <code>device_type</code> clause is now
-    supported on the <code>target</code> construct.
+    supported on the <code>target</code> construct and the <code>local</code>
+    clause on <code>declare target</code>; the <code>groupprivate</code> directive
+    is supported but for now only in Fortran with <code>device_type(nohost)</code>
+    and not with AMD GPUs. A comma between the directive name and the first clause
+    is now also accepted in Fortran (in C/C++ since OpenMP 5.1). Only in Fortran,
+    directive names with underscores are accepted, likewise optional constant
+    logical arguments to inarguable clauses.</li>
   <li><strong>TR15:</strong> The <a
     href="https://gcc.gnu.org/onlinedocs/libgomp/omp_005fget_005fdevice_005fdistances.html">
     <code>omp_get_device_distances</code></a> API
@@ -84,7 +90,9 @@ for general information.</p>
   <li>The new <a href="https://gcc.gnu.org/onlinedocs/libgomp/GOMP_005fRUNTIME_005fUSM.html">
     <code>GOMP_RUNTIME_USM</code></a> environment variable can be used to enable
     self mapping at runtime for devices that support accessing host memory
-    (unified-shared memory).</li>
+    (unified-shared memory). Global static variables, specified in <code>declare
+    target</code>, are now properly handled with the <code>self_maps</code>
+    or <code>unified_shared_memory</code> requirement.</li>
 </ul>
 
 <!-- <h3 id="ada">Ada</h3> -->
@@ -245,7 +253,7 @@ for general information.</p>
 <h3 id="sh">SH</h3>
 
 <ul>
-  <li> The SH backend has been switched permantenly to LRA.
+  <li> The SH backend has been switched permanently to LRA.
     The option <code>-mlra</code> is now ineffective but kept around for
     backwards compatibility
   </li>
