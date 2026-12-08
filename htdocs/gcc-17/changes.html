@@ -28,7 +28,12 @@ a work-in-progress.</p>
 <!-- .................................................................. -->
 <h2>Caveats</h2>
 <ul>
-  <li>...</li>
+  <li>
+    The libstdc++ <a href="https://gcc.gnu.org/onlinedocs/gcc-16.2.0/libstdc++/manual/manual/policy_data_structures.html">Policy-Based Data Structures</a>
+    extensions have been deprecated. They will be removed in a future version.
+    The new configure option <code>--disable-libstdcxx-pbds</code> can be used
+    to disable installation of those headers.
+  </li>
 </ul>
 
 
@@ -66,13 +71,32 @@ for general information.</p>
     <code>map</code>, <code>to</code>, and <code>from</code> clauses has been
     improved for C and C++ and initial support for Fortran added.</li>
   <li><strong>OpenMP 6.0:</strong> The <code>device_type</code> clause is now
-    supported on the <code>target</code> construct.
-  <li><strong>TR15:</strong> The <a
-    href="https://gcc.gnu.org/onlinedocs/libgomp/omp_005fget_005fdevice_005fdistances.html">
+    supported on the <code>target</code> construct and the <code>local</code>
+    clause on <code>declare target</code>; the <code>groupprivate</code> directive
+    is supported but for now only in Fortran with <code>device_type(nohost)</code>
+    and not with AMD GPUs. A comma between the directive name and the first clause
+    is now also accepted in Fortran (in C/C++ since OpenMP 5.1). Only in Fortran,
+    directive names with underscores are accepted, likewise optional constant
+    logical arguments to inarguable clauses. The following API routines have
+    been added:
+    <a href="https://gcc.gnu.org/onlinedocs/libgomp/omp_005fget_005fdevice_005fnum_005fteams.html">
+    <code>omp_get_device_num_teams</code></a>,
+    <a href="https://gcc.gnu.org/onlinedocs/libgomp/omp_005fset_005fdevice_005fnum_005fteams.html">
+    <code>omp_set_device_num_teams</code></a>,
+    <a href="https://gcc.gnu.org/onlinedocs/libgomp/omp_005fget_005fdevice_005fteams_005fthread_005flimit.html">
+    <code>omp_get_device_teams_thread_limit</code></a>, and
+    <a href="https://gcc.gnu.org/onlinedocs/libgomp/omp_005fset_005fdevice_005fnum_005fteams.html">
+    <code>omp_set_device_teams_thread_limit</code></a>.</li>
+  <li><strong>OpenMP 6.1:</strong> The new class template
+    <a href="https://gcc.gnu.org/onlinedocs/libgomp/Memory-allocation.html">
+    <code>omp::allocator::user_mem</code></a> can be used with allocator-aware
+    C++ standard library containers. The
+    <a href="https://gcc.gnu.org/onlinedocs/libgomp/omp_005fget_005fdevice_005fdistances.html">
     <code>omp_get_device_distances</code></a> API
     routine has been added that can be used to find the offload devices that
     are closest, in terms of NUMA node, to the thread that called the
-    routine. The multidimensional-information API routines have been added,
+    routine. The <a href="https://gcc.gnu.org/onlinedocs/libgomp/Multidimensional-Support-Routines.html">
+    multidimensional-information API routines</a> have been added,
     albeit GCC currently only supports one spatial dimension; already useful
     are the new <a
     href="https://gcc.gnu.org/onlinedocs/libgomp/omp_005fget_005fsupported_005fteams_005fdim.html">
@@ -81,6 +105,17 @@ for general information.</p>
     <code>omp_get_supported_threads_dim</code></a> routines that return,
     respectively, the maximal number of teams and threads that GCC supports
     on a given device.</li>
+  <li>The new <a href="https://gcc.gnu.org/onlinedocs/libgomp/GOMP_005fRUNTIME_005fUSM.html">
+    <code>GOMP_RUNTIME_USM</code></a> environment variable can be used to enable
+    self mapping at runtime for devices that support accessing host memory
+    (unified-shared memory). Global static variables, specified in <code>declare
+    target</code>, are now properly handled with the <code>self_maps</code>
+    or <code>unified_shared_memory</code> requirement.</li>
+  <li>The new <a href="https://gcc.gnu.org/onlinedocs/libgomp/GOMP_005fBARRIER_005fTYPE.html">
+    <code>GOMP_BARRIER_TYPE</code></a> and <a
+    href="https://gcc.gnu.org/onlinedocs/libgomp/GOMP_005fBARRIER_005fTYPE.html">
+    <code>GOMP_FORKJOIN_BARRIER_TYPE</code></a> environment variables permit to
+    choose the used barrier algorithm.</li>
 </ul>
 
 <!-- <h3 id="ada">Ada</h3> -->
@@ -148,6 +183,24 @@ for general information.</p>
 
 <!-- <h3 id="go">Go</h3> -->
 
+<h3 id="modula2">Modula-2</h3>
+<ul>
+  <li>Large continuous storage modules <code>LongStorage</code>
+    and <code>LongSysStorage</code> have been added to the base
+    libraries.  The size parameter type to the allocation/deallocation
+    procedures is <code>LONGCARD</code>.
+  </li>
+  <li>The ISO library
+  modules <code>ComplexMath</code>, <code>LongComplexMath</code>, <code>ShortComplexMath</code>
+  and <code>SYSTEM</code> are automatically generated and their functionality
+  is dependent upon target support.
+  <li>The PIM library
+  modules <code>Builtins</code>, <code>cbuiltin</code>, <code>SYSTEM</code>
+    are also automatically generated.
+  <li>Spelling hints have been extended and are filtered on context.
+  </li>
+</ul>
+
 <!-- .................................................................. -->
 <!-- <h2 id="jit">libgccjit</h2> -->
 
@@ -170,6 +223,12 @@ for general information.</p>
 <h3 id="avr">AVR</h3>
 
 <ul>
+  <li>Support has been added for the new command-line option
+    <a href="https://gcc.gnu.org/onlinedocs/gcc/AVR-Options.html#index-mprune-vectab"
+       ><code>-mprune-vectab</code></a>. It removes the tail end of unused
+    interrupt vectors from the interrupt vector table provided the necessary
+    Binutils support is available.
+  </li>
   <li>Support has been added for the following
     <a href="https://gcc.gnu.org/wiki/avr-gcc#Fixed-Point_Support"
        >fixed-point arithmetic</a> routines:
@@ -179,6 +238,8 @@ for general information.</p>
 	types.</li>
       <li>Saturated shift left for all the supported types.</li>
       <li>Saturated and unsaturated 64-bit multiplications and divisions.</li>
+      <li>Saturated and unsaturated <code>long _Fract</code> and
+	<code>unsigned long _Fract</code> multiplications and divisions.</li>
     </ul>
   </li>
   <li>The <a href="https://gcc.gnu.org/onlinedocs/gcc/Size-of-an-asm.html"
@@ -230,6 +291,43 @@ for general information.</p>
   <li>Support for <code>-m31</code> was removed and as a consequence
       <code>-mesa</code> support.
   </li>
+
+  <li id="s390_return_nullptr_type">
+    Starting with GCC 4.6 (which introduced initial C++11 and
+    <code>std::nullptr_t</code> support), arguments of type
+    <code>nullptr_t</code>, <code>std::nullptr_t</code>, and
+    <code>decltype(nullptr)</code> are passed in registers. However, return
+    values were erroneously returned in memory, violating the psABI.  GCC 17
+    fixes this so that <code>nullptr_t</code> and related types are returned in
+    a register (<code>r2</code>), matching argument passing and the psABI.
+    Functions returning <code>nullptr_t</code> compiled with GCC 17 are
+    ABI-incompatible with binaries compiled by older GCC versions.  For
+    example, if the translation unit of <code>foo()</code> is compiled with a
+    GCC version prior to 17
+
+<pre><code>nullptr_t foo (int x)
+{
+  return nullptr;
+}</code></pre>
+
+    and the translation unit of <code>main()</code> with GCC 17
+
+<pre><code>extern nullptr_t foo (int);
+int main (void)
+{
+  foo (0);
+}</code></pre>
+
+    then running the program results in a segfault because <code>foo()</code>
+    expects in <code>r2</code> the hidden argument where to store the return
+    value, whereas <code>main()</code> passes the first named argument in
+    <code>r2</code> (which is zero), leading to a segfault once written to.
+
+    <p>Affected code must be recompiled with GCC 17 to restore psABI
+    compatibility.  Compiling with <code>-Wpsabi</code> emits a diagnostic for
+    function definitions and call sites affected by this change; at most one
+    diagnostic is emitted per function.</p>
+  </li>
 </ul>
 
 <!-- <h3 id="riscv">RISC-V</h3> -->
@@ -239,7 +337,7 @@ for general information.</p>
 <h3 id="sh">SH</h3>
 
 <ul>
-  <li> The SH backend has been switched permantenly to LRA.
+  <li> The SH backend has been switched permanently to LRA.
     The option <code>-mlra</code> is now ineffective but kept around for
     backwards compatibility
   </li>

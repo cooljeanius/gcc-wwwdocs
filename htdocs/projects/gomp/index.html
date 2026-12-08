@@ -29,7 +29,7 @@ OpenMP and OpenACC are supported with GCC's C, C++ and Fortran compilers.</p>
   <a href="#omp3.1">3.1</a> · <a href="#omp4.0">4.0</a> ·
   <a href="#omp4.5">4.5</a> · <a href="#omp5.0">5.0</a> ·
   <a href="#omp5.1">5.1</a> · <a href="#omp5.2">5.2</a> ·
-  <a href="#omp6.0">6.0</a> · <a href="#omp6.1">TR 15</a></li>
+  <a href="#omp6.0">6.0</a> · <a href="#omp6.1">6.1</a></li>
   <li><a href="#omp-status">OpenMP Releases and Status</a></li>
 </ul>
 
@@ -314,20 +314,44 @@ than listed, depending on resolved corner cases and optimizations.</p>
     <td></td>
   </tr>
   <tr>
-    <td><code>requires</code> directive</td>
+    <td rowspan="5"><code>requires</code> directive</td>
+    <td class="partial">
+      <a href="../../gcc-9/changes.html#c-family">GCC&nbsp;9</a>
+    </td>
+    <td>
+      (<code>atomic_default_mem_order</code>)
+    </td>
+   </tr>
+   <tr class="rowspan">
+    <td class="partial">
+      <a href="../../gcc-12/changes.html#languages">GCC&nbsp;12</a>
+    </td>
+    <td>
+      (<code>dynamic_allocators</code>)
+    </td>
+   </tr>
+   <tr class="rowspan">
     <td class="supported">
-      <a href="../../gcc-9/changes.html#c-family">GCC&nbsp;9</a><br>
-      <a href="../../gcc-12/changes.html#languages">GCC&nbsp;12</a><br>
-      <a href="../../gcc-13/changes.html#general">GCC&nbsp;13</a><br>
+      <a href="../../gcc-13/changes.html#general">GCC&nbsp;13</a>
+    </td>
+    <td>
+      complete but no non-host devices provides <code>unified_address</code> or
+      <code>unified_shared_memory</code><br>
+    </td>
+   </tr>
+   <tr class="rowspan">
+    <td class="supported">
       <a href="../../gcc-14/changes.html#languages">GCC&nbsp;14</a><br>
+    </td>
+    <td>
+      complete but no non-host devices provides <code>unified_shared_memory</code>
+    </td>
+   </tr>
+   <tr class="rowspan">
+    <td class="supported">
       <a href="../../gcc-15/changes.html#openmp">GCC&nbsp;15</a>
     </td>
     <td>
-      (<code>atomic_default_mem_order</code>)<br>
-      (<code>dynamic_allocators</code>)<br>
-      complete but no non-host devices provides <code>unified_address</code> or
-      <code>unified_shared_memory</code><br>
-      complete but no non-host devices provides <code>unified_shared_memory</code><br>
       complete; see also <a href="https://gcc.gnu.org/onlinedocs/libgomp/Offload-Target-Specifics.html">
       Offload-Target Specifics</a>
     </td>
@@ -353,11 +377,15 @@ than listed, depending on resolved corner cases and optimizations.</p>
     <td></td>
   </tr>
   <tr>
-    <td><code>declare variant</code> directive</td>
-    <td class="supported">
-      <a href="../../gcc-10/changes.html#languages">GCC&nbsp;10</a>/<a href="../../gcc-11/changes.html#languages">GCC&nbsp;11</a><br>
-      <a href="../../gcc-15/changes.html#openmp">GCC&nbsp;15</a></td>
-    <td><em>simd</em> traits not handled correctly<br>&nbsp;</td>
+    <td rowspan="2"><code>declare variant</code> directive</td>
+    <td class="partial">
+      <a href="../../gcc-10/changes.html#languages">GCC&nbsp;10</a>/<a href="../../gcc-11/changes.html#languages">GCC&nbsp;11</a>
+    </td>
+    <td><em>simd</em> traits not handled correctly</td>
+   </tr>
+   <tr class="rowspan">
+    <td class="supported"><a href="../../gcc-15/changes.html#openmp">GCC&nbsp;15</a></td>
+    <td></td>
   </tr>
   <tr>
     <td><code>use_device_addr</code> clause on <code>target data</code></td>
@@ -370,10 +398,13 @@ than listed, depending on resolved corner cases and optimizations.</p>
     <td></td>
   </tr>
   <tr>
-    <td><code>allocate</code> clause</td>
-    <td class="supported"><a href="../../gcc-11/changes.html#languages">GCC&nbsp;11</a><br>
-    <a href="../../gcc-16/changes.html#openmp">GCC&nbsp;16</a></td>
-    <td>Before GCC 16, the clause has no effect on <code>target</code><br>&nbsp;</td>
+    <td rowspan="2"><code>allocate</code> clause</td>
+    <td class="partial"><a href="../../gcc-11/changes.html#languages">GCC&nbsp;11</a></td>
+    <td>Before GCC 16, the clause has no effect on <code>target</code></td>
+   </tr>
+   <tr class="rowspan">
+    <td class="supported"><a href="../../gcc-16/changes.html#openmp">GCC&nbsp;16</a></td>
+    <td></td>
   </tr>
   <tr>
     <td><em>target-offload-var</em> ICV and <code>OMP_TARGET_OFFLOAD</code> env variable</td>
@@ -387,9 +418,13 @@ than listed, depending on resolved corner cases and optimizations.</p>
         href="https://gcc.gnu.org/onlinedocs/libgomp/Memory-allocation.html">Memory Allocation</a></td>
   </tr>
   <tr>
-    <td>Non-rectangular loop nests</td>
-    <td class="partial"><a href="../../gcc-11/changes.html#languages">GCC&nbsp;11</a><br><a href="../../gcc-13/changes.html#general">GCC&nbsp;13</a></td>
-    <td>C/C++ (full)<br>Fortran (partial, <a href="https://gcc.gnu.org/PR110735">PR110735</a>)</td>
+    <td rowspan="2">Non-rectangular loop nests</td>
+    <td class="partial"><a href="../../gcc-11/changes.html#languages">GCC&nbsp;11</a></td>
+    <td>Only C/C++</td>
+   </tr>
+   <tr class="rowspan">
+    <td class="partial"><a href="../../gcc-13/changes.html#general">GCC&nbsp;13</a></td>
+    <td>Fortran (partial, <a href="https://gcc.gnu.org/PR110735">PR110735</a>)</td>
   </tr>
   <tr>
     <td>Nested-parallel changes to <em>max-active-levels-var</em> ICV</td>
@@ -442,15 +477,13 @@ than listed, depending on resolved corner cases and optimizations.</p>
     <td></td>
   </tr>
   <tr>
-    <td><code>ancestor</code> modifier on <code>device</code> clause</td>
-    <td class="supported">
-      <a href="../../gcc-12/changes.html#languages">GCC&nbsp;12</a><br>
-      <a href="../../gcc-13/changes.html#general">GCC&nbsp;13</a>
-    </td>
-    <td>
-      Reverse offload unsupported<br>
-      Reverse offload supported
-    </td>
+    <td rowspan="2"><code>ancestor</code> modifier on <code>device</code> clause</td>
+    <td class="partial"><a href="../../gcc-12/changes.html#languages">GCC&nbsp;12</a></td>
+    <td>Reverse offload unsupported</td>
+   </tr>
+   <tr clasS="rowspan">
+    <td class="supported"><a href="../../gcc-13/changes.html#general">GCC&nbsp;13</a></td>
+    <td>Reverse offload supported</td>
   </tr>
   <tr>
     <td>Mapping C/C++ pointer variables and to assign the address of device memory mapped by an array section</td>
@@ -458,12 +491,13 @@ than listed, depending on resolved corner cases and optimizations.</p>
     <td></td>
   </tr>
   <tr>
-    <td>Mapping of Fortran pointer and allocatable variables, including pointer and allocatable components of variables</td>
-    <td class="supported">
-      <a href="../../gcc-12/changes.html#languages">GCC&nbsp;12</a><br>
-      <a href="../../gcc-15/changes.html#openmp">GCC&nbsp;15</a></td>
-    <td>Mapping of vars with allocatable components unsupported<br>
-        (full)</td>
+    <td rowspan="2">Mapping of Fortran pointer and allocatable variables, including pointer and allocatable components of variables</td>
+    <td class="partial"><a href="../../gcc-12/changes.html#languages">GCC&nbsp;12</a></td>
+    <td>Mapping of vars with allocatable components unsupported</td>
+   </tr>
+   <tr class="rowspan">
+    <td class="supported"><a href="../../gcc-15/changes.html#openmp">GCC&nbsp;15</a></td>
+    <td>(full)</td>
   </tr>
   <tr>
     <td>Map-order clarifications</td>
@@ -491,14 +525,24 @@ than listed, depending on resolved corner cases and optimizations.</p>
     <td></td>
   </tr>
   <tr>
-    <td><code>allocate</code> directive</td>
+    <td rowspan="3"><code>allocate</code> directive</td>
     <td class="partial">
-      <a href="../../gcc-14/changes.html#languages">GCC&nbsp;14</a><br>
+      <a href="../../gcc-14/changes.html#languages">GCC&nbsp;14</a>
+    <td>Only C for stack/automatic and Fortran for stack/automatic and allocatable/pointer variables</td>
+   </tr>
+   <tr class="rowspan">
+    <td class="partial">
       <a href="../../gcc-15/changes.html#openmp">GCC&nbsp;15</a>
     </td>
     <td>
-      Only C for stack/automatic and Fortran for stack/automatic and allocatable/pointer variables<br>
       also static variables; C++ unsupported; see also <a
+      href="https://gcc.gnu.org/onlinedocs/libgomp/Memory-allocation.html">Memory allocation</a>
+    </td>
+  </tr>
+   <tr class="rowspan">
+    <td class="supported"><a href="../../gcc-17/changes.html#openmp">GCC&nbsp;17</a></td>
+    <td>
+      C++ minor edge cases disabled; see also <a
       href="https://gcc.gnu.org/onlinedocs/libgomp/Memory-allocation.html">Memory allocation</a>
     </td>
   </tr>
@@ -573,9 +617,13 @@ than listed, depending on resolved corner cases and optimizations.</p>
     <td></td>
   </tr>
   <tr>
-    <td><code>align</code> clause in <code>allocate</code> directive</td>
+    <td rowspan="2"><code>align</code> clause in <code>allocate</code> directive</td>
     <td class="partial"><a href="../../gcc-14/changes.html#languages">GCC&nbsp;14</a></td>
     <td>Only C and Fortran</td>
+  </tr>
+  <tr class="rowspan">
+    <td class="supported"><a href="../../gcc-17/changes.html#openmp">GCC&nbsp;17</a></td>
+    <td></td>
   </tr>
   <tr>
     <td><code>align</code> modifier in <code>allocate</code> clause</td>
@@ -781,10 +829,13 @@ than listed, depending on resolved corner cases and optimizations.</p>
     <td></td>
   </tr>
   <tr>
-    <td><code>device_type(nohost)</code>/<code>device_type(host)</code> for variables</td>
-    <td class="partial"><a href="../../gcc-10/changes.html#languages">GCC&nbsp;10</a><br>
-                        <a href="../../gcc-11/changes.html#languages">GCC&nbsp;11</a></td>
-    <td>Initial support for C/C++<br>Initial support</td>
+    <td rowspan="2"><code>device_type(nohost)</code>/<code>device_type(host)</code> for variables</td>
+    <td class="partial"><a href="../../gcc-10/changes.html#languages">GCC&nbsp;10</a></td>
+    <td>Initial support for C/C++</td>
+   </tr>
+   <tr class="rowspan">
+    <td class="partial"><a href="../../gcc-11/changes.html#languages">GCC&nbsp;11</a></td>
+    <td>Initial support</td>
   </tr>
   <tr>
     <td><code>present</code> modifier to the <code>map</code>, <code>to</code> and <code>from</code> clauses</td>
@@ -924,10 +975,13 @@ than listed, depending on resolved corner cases and optimizations.</p>
     <td></td>
   </tr>
   <tr>
-    <td>New <code>memspace</code> and <code>traits</code> modifiers for <code>uses_allocators</code></td>
-    <td class="supported"><a href="../../gcc-16/changes.html#openmp">GCC&nbsp;16</a><br>
-    <a href="../../gcc-17/changes.html#openmp">GCC&nbsp;17</a></td>
-    <td>Only predefined allocators<br></td>
+    <td rowspan="2">New <code>memspace</code> and <code>traits</code> modifiers for <code>uses_allocators</code></td>
+    <td class="partial"><a href="../../gcc-16/changes.html#openmp">GCC&nbsp;16</a></td>
+    <td>Only predefined allocators</td>
+   </tr>
+   <tr class="rowspan">
+    <td class="supported"><a href="../../gcc-17/changes.html#openmp">GCC&nbsp;17</a></td>
+    <td></td>
   </tr>
   <tr>
     <td>Deprecation of traits array following the allocator_handle expression in <code>uses_allocators</code></td>
@@ -986,7 +1040,7 @@ than listed, depending on resolved corner cases and optimizations.</p>
   </tr>
   <tr>
     <td>For Fortran, optional comma between directive and clause</td>
-    <td class="unsupported">No</td>
+    <td class="supported"><a href="../../gcc-17/changes.html#openmp">GCC&nbsp;17</a></td>
     <td></td>
   </tr>
   <tr>
@@ -1124,8 +1178,8 @@ error.</p>
   </tr>
   <tr>
     <td>All inarguable clauses take now an optional Boolean argument</td>
-    <td class="unsupported">No</td>
-    <td></td>
+    <td class="partial"><a href="../../gcc-17/changes.html#openmp">GCC&nbsp;17</a></td>
+    <td>Only in Fortran</td>
   </tr>
   <tr>
     <td>The <code>adjust_args</code> clause was extended to specify the argument by
@@ -1282,12 +1336,12 @@ error.</p>
   </tr>
   <tr>
     <td><code>groupprivate</code> directive</td>
-    <td class="unsupported">No</td>
-    <td></td>
+    <td class="partial"><a href="../../gcc-17/changes.html#openmp">GCC&nbsp;17</a></td>
+    <td>Only Fortran with <code>device_type(nohost)</code> with only nvptx GPUs</td>
   </tr>
   <tr>
     <td><code>local</code> clause to <code>declare_target</code> directive</td>
-    <td class="unsupported">No</td>
+    <td class="supported"><a href="../../gcc-17/changes.html#openmp">GCC&nbsp;17</a></td>
     <td></td>
   </tr>
   <tr>
@@ -1319,8 +1373,8 @@ error.</p>
   </tr>
   <tr>
     <td>New <code>need_device_addr</code> modifier to <code>adjust_args</code> clause</td>
-    <td class="unsupported">No</td>
-    <td></td>
+    <td class="partial"><a href="../../gcc-15/changes.html#openmp">GCC&nbsp;15</a></td>
+    <td>Not supported in C++</td>
   </tr>
   <tr>
     <td><code>interop</code> clause to <code>dispatch</code></td>
@@ -1531,7 +1585,7 @@ error.</p>
       <code>omp_set_device_num_teams</code>,
       <code>omp_get_device_teams_thread_limit</code>, and
       <code>omp_set_device_teams_thread_limit</code> routines</td>
-    <td class="unsupported">No</td>
+    <td class="supported"><a href="../../gcc-17/changes.html#openmp">GCC&nbsp;17</a></td>
     <td></td>
   </tr>
   <tr>
@@ -1651,8 +1705,8 @@ error.</p>
 <tbody>
   <tr>
     <td>Multi-word directives now use underscore by default</td>
-    <td class="unsupported">No</td>
-    <td></td>
+    <td class="partial"><a href="../../gcc-17/changes.html#openmp">GCC&nbsp;17</a></td>
+    <td>Only in Fortran</td>
   </tr>
   <tr>
     <td>Relaxed Fortran restrictions to the <code>aligned</code> clause</td>
@@ -1685,9 +1739,7 @@ error.</p>
 </tbody>
 </table>
 
-<h3 id="omp6.1">OpenMP Technical Report 15</h3>
-
-<p>Technical Report (TR) 15 is the second preview for OpenMP 6.1.</p>
+<h3 id="omp6.1">OpenMP 6.1</h3>
 
 <table class="ompstatus">
 <thead>
@@ -1699,14 +1751,14 @@ error.</p>
 </thead>
 <tbody>
   <tr>
-    <td>Spatial ICVs and the <code>dim</code> modifier for spatial dimensions</td>
+    <td>Spatial ICVs and the <code>dims</code> modifier for spatial dimensions</td>
     <td class="unsupported">No</td>
     <td></td>
   </tr>
   <tr>
     <td>Spatial-dimension API routines</td>
     <td class="supported"><a href="../../gcc-17/changes.html#openmp">GCC&nbsp;17</a></td>
-    <td>Single active dimension until <code>dim</code> modifier is supported</td>
+    <td>Single active dimension until <code>dims</code> modifier is supported</td>
   </tr>
   <tr>
     <td>In the <code>OMP_PLACES</code> env var, support extended syntax with abstract names</td>
@@ -1730,14 +1782,13 @@ error.</p>
     <td></td>
   </tr>
   <tr>
-    <td><code>optional</code> modifier to the <code>default</code> and
-       <code>defaultmap</code> clauses for Fortran</td>
-    <td class="unsupported">No</td>
-    <td></td>
+    <td>C++ handing of <code>:::</code> regarding scope id and separator was specified</td>
+    <td class="partial"><a href="../../gcc-17/changes.html#openmp">GCC&nbsp;17</a></td>
+    <td>Initial support</td>
   </tr>
   <tr>
-    <td><code>implicit</code> modifier to the <code>default</code> and
-      <code>defaultmap</code> clauses</td>
+    <td><code>optional</code> modifier to the <code>default</code> and
+       <code>defaultmap</code> clauses for Fortran</td>
     <td class="unsupported">No</td>
     <td></td>
   </tr>
@@ -1752,12 +1803,28 @@ error.</p>
     <td></td>
   </tr>
   <tr>
+    <td><code>reduction_kind</code> clause and the <code>noncommutative</code> modifier to <code>reduction</code> clause</td>
+    <td class="unsupported">No</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><code>implicit</code> modifier to the <code>default</code> and
+      <code>defaultmap</code> clauses</td>
+    <td class="unsupported">No</td>
+    <td></td>
+  </tr>
+  <tr>
     <td>The <code>per_thread</code> modifier to the <code>reduction</code> clause</td>
     <td class="unsupported">No</td>
     <td></td>
   </tr>
   <tr>
     <td>Mapping polymorphic variables in Fortran</td>
+    <td class="unsupported">No</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>Error termination for <code>present</code> but unmapped assumed-size arrays</td>
     <td class="unsupported">No</td>
     <td></td>
   </tr>
@@ -1800,6 +1867,26 @@ error.</p>
     <td></td>
   </tr>
   <tr>
+    <td><code>relaxed</code> modifier to <code>num_threads</code></td>
+    <td class="unsupported">No</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><code>relaxed</code> modifier to <code>grainsize</code> and <code>num_tasks</code></td>
+    <td class="unsupported">No</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><code>relaxed</code> and <code>strict</code> modifier to <code>thread_limit</code></td>
+    <td class="unsupported">No</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><code>message</code> clause to <code>target</code> and <code>teams</code></td>
+    <td class="unsupported">No</td>
+    <td></td>
+  </tr>
+  <tr>
     <td><code>scaled</code> modifier to <code>simdlen</code> clause</td>
     <td class="unsupported">No</td>
     <td></td>
@@ -1820,6 +1907,11 @@ error.</p>
     <td></td>
   </tr>
   <tr>
+    <td><code>taskwait</code> being an explicit-task-generating construct</td>
+    <td class="unsupported">No</td>
+    <td></td>
+  </tr>
+  <tr>
     <td><code>taskwait</code> construct's implicit task-dependencies rules update</td>
     <td class="unsupported">No</td>
     <td></td>
@@ -1835,7 +1927,12 @@ error.</p>
     <td></td>
   </tr>
   <tr>
-    <td>user_mem} class template added to the <code>omp::allocator</code> namespace</td>
+    <td><code>user_mem</code> class template added to the <code>omp::allocator</code> namespace</td>
+    <td class="supported"><a href="../../gcc-17/changes.html#openmp">GCC&nbsp;17</a></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><code>omp-tools.h</code> providing types to avoid <code>omp.h</code> for tools</td>
     <td class="unsupported">No</td>
     <td></td>
   </tr>
@@ -1889,10 +1986,18 @@ error.</p>
 
 <h2 id="omp-status">OpenMP Releases and Status</h2>
 <dl>
+<dt><b>October 12, 2026</b></dt>
+<dd><p>OpenMP API Version 6.1 has been
+released [<a href="https://www.openmp.org/wp-content/uploads/OpenMP-API-Specification-6-1.pdf">PDF</a>,
+<a href="https://www.openmp.org/specifications/">specifications site</a>] and an updated
+<a href="https://www.openmp.org/specifications/">errata document for the 6.0 specification</a>.</p></dd>
+
 <dt><b>July 9, 2026</b></dt>
 <dd><p>OpenMP Technical Report 15 (second preview for the OpenMP API Version 6.1) has been
 released [<a href="https://www.openmp.org/wp-content/uploads/openmp-TR15.pdf">PDF</a>,
-<a href="https://www.openmp.org/specifications/">specifications site</a>].</p></dd>
+<a href="https://www.openmp.org/specifications/">specifications site</a>] and an
+<a href="https://www.openmp.org/wp-content/uploads/OpenMP-API-Specification-6.0-Errata-Nov-2025.pdf">
+errata document for the 6.0 specification</a>.</p></dd>
 
 <dt><b>November 13, 2025</b></dt>
 <dd><p>OpenMP Technical Report 14 (first preview for the OpenMP API Version 6.1) has been
